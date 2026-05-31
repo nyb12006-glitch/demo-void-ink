@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOID INK — Estudio de Tatuajes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --c-bg: #0A0A0A;
+    --c-bg-2: #111111;
+    --c-bg-3: #161616;
+    --c-text: #E8E4DC;
+    --c-text-muted: #706B60;
+    --c-gold: #C9A84C;
+    --c-gold-dim: #8A6F2E;
+    --c-gold-faint: rgba(201,168,76,0.12);
+    --c-border: rgba(255,255,255,0.06);
+    --f-title: 'Bebas Neue', sans-serif;
+    --f-body: 'Space Grotesk', sans-serif;
+    --sz-xs: clamp(0.7rem, 1.2vw, 0.78rem);
+    --sz-sm: clamp(0.85rem, 1.5vw, 0.92rem);
+    --sz-base: clamp(0.95rem, 1.8vw, 1rem);
+    --sz-md: clamp(1.1rem, 2.2vw, 1.3rem);
+    --sz-lg: clamp(1.5rem, 3vw, 2rem);
+    --sz-xl: clamp(2.5rem, 6vw, 4rem);
+    --sz-2xl: clamp(4rem, 10vw, 7rem);
+    --sz-3xl: clamp(6rem, 16vw, 12rem);
+    --sp-xs: clamp(0.4rem, 0.8vw, 0.6rem);
+    --sp-sm: clamp(0.7rem, 1.2vw, 0.9rem);
+    --sp-md: clamp(1.2rem, 2vw, 1.6rem);
+    --sp-lg: clamp(2rem, 3.5vw, 2.8rem);
+    --sp-xl: clamp(3rem, 6vw, 5rem);
+    --sp-2xl: clamp(5rem, 9vw, 8rem);
+    --max-w: 1160px;
+    --nav-h: 68px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--f-body);
+    font-size: var(--sz-base);
+    font-weight: 300;
+    color: var(--c-text);
+    background: var(--c-bg);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  ::selection { background: var(--c-gold); color: var(--c-bg); }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--c-bg-2); }
+  ::-webkit-scrollbar-thumb { background: var(--c-gold-dim); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--sp-lg);
+    transition: background 0.5s var(--ease), border-color 0.5s;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(10,10,10,0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom-color: var(--c-border);
+  }
+
+  .nav-logo {
+    font-family: var(--f-title);
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    letter-spacing: 0.15em;
+    color: var(--c-text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--c-gold); }
+
+  .nav-links {
+    display: flex;
+    gap: var(--sp-lg);
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: var(--sz-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--c-gold); }
+
+  .nav-cta {
+    font-size: var(--sz-xs);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-gold);
+    text-decoration: none;
+    padding: 0.55em 1.4em;
+    border: 1px solid var(--c-gold-dim);
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover {
+    background: var(--c-gold);
+    color: var(--c-bg);
+    border-color: var(--c-gold);
+  }
+
+  .nav-burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .nav-burger span {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--c-text);
+    transition: all 0.3s var(--ease);
+  }
+
+  .nav-burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .nav-burger.open span:nth-child(2) { opacity: 0; }
+  .nav-burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0; right: 0;
+    background: rgba(10,10,10,0.98);
+    backdrop-filter: blur(20px);
+    padding: var(--sp-lg);
+    z-index: 499;
+    flex-direction: column;
+    gap: 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .nav-mobile.open { display: flex; }
+
+  .nav-mobile a {
+    font-size: var(--sz-sm);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    text-decoration: none;
+    padding: var(--sp-sm) 0;
+    border-bottom: 1px solid var(--c-border);
+    transition: color 0.3s;
+  }
+
+  .nav-mobile a:hover { color: var(--c-gold); }
+  .nav-mobile a:last-child { border-bottom: none; }
+
+  /* HERO */
+  .hero {
+    height: 100dvh;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--c-bg);
+  }
+
+  .hero-bg-el {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+
+  .hero-bg-el-1 {
+    width: 500px; height: 500px;
+    background: rgba(201,168,76,0.04);
+    top: -100px; right: -100px;
+    animation: driftA 18s ease-in-out infinite;
+  }
+
+  .hero-bg-el-2 {
+    width: 400px; height: 400px;
+    background: rgba(201,168,76,0.03);
+    bottom: -50px; left: -100px;
+    animation: driftB 22s ease-in-out infinite;
+  }
+
+  @keyframes driftA {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(-40px, 40px); }
+  }
+
+  @keyframes driftB {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(40px, -30px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: var(--sp-lg);
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: var(--sz-xs);
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--c-gold);
+    margin-bottom: var(--sp-md);
+    opacity: 0;
+    animation: fadeUp 0.9s var(--ease) 0.2s both;
+  }
+
+  .hero-title {
+    font-family: var(--f-title);
+    font-size: var(--sz-3xl);
+    letter-spacing: 0.06em;
+    color: var(--c-text);
+    line-height: 0.9;
+    margin-bottom: var(--sp-md);
+    opacity: 0;
+    animation: fadeUp 0.9s var(--ease) 0.4s both;
+  }
+
+  .hero-title .gold { color: var(--c-gold); }
+
+  .hero-lema {
+    font-size: var(--sz-md);
+    font-weight: 300;
+    color: var(--c-text-muted);
+    line-height: 1.5;
+    max-width: 480px;
+    margin: 0 auto var(--sp-xl);
+    opacity: 0;
+    animation: fadeUp 0.9s var(--ease) 0.6s both;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    font-size: var(--sz-xs);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--c-bg);
+    background: var(--c-gold);
+    text-decoration: none;
+    padding: 1em 2.8em;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    opacity: 0;
+    animation: fadeUp 0.9s var(--ease) 0.8s both;
+  }
+
+  .hero-cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .hero-cta:hover::after { opacity: 1; }
+
+  .hero-deco {
+    position: absolute;
+    font-family: var(--f-title);
+    font-size: clamp(10rem, 22vw, 18rem);
+    color: rgba(201,168,76,0.025);
+    bottom: -2rem;
+    right: -1rem;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    opacity: 0;
+    animation: fadeUp 1.2s var(--ease) 0.3s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS SHARED */
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 var(--sp-lg);
+  }
+
+  section { padding: var(--sp-2xl) 0; }
+
+  .section-eyebrow {
+    font-size: var(--sz-xs);
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--c-gold);
+    margin-bottom: var(--sp-sm);
+  }
+
+  .section-title {
+    font-family: var(--f-title);
+    font-size: var(--sz-2xl);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: var(--sp-md);
+  }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-32px);
+    transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+  }
+
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(32px);
+    transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+  }
+
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ABOUT */
+  .about { background: var(--c-bg-2); }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-2xl);
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--c-text-muted);
+    line-height: 1.9;
+    margin-bottom: var(--sp-md);
+  }
+
+  .about-text p:last-of-type { margin-bottom: 0; }
+
+  .about-image {
+    aspect-ratio: 3/4;
+    background: var(--c-bg-3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-image-inner {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1C1C1C 0%, #242424 100%);
+  }
+
+  .about-image::after {
+    content: 'VOID';
+    position: absolute;
+    bottom: var(--sp-md);
+    left: var(--sp-md);
+    font-family: var(--f-title);
+    font-size: clamp(3rem, 7vw, 5rem);
+    color: rgba(255,255,255,0.04);
+    letter-spacing: 0.1em;
+    line-height: 1;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--c-border);
+    margin-top: var(--sp-xl);
+  }
+
+  .about-stat {
+    background: var(--c-bg-2);
+    padding: var(--sp-md);
+    text-align: center;
+  }
+
+  .about-stat-num {
+    font-family: var(--f-title);
+    font-size: var(--sz-xl);
+    color: var(--c-gold);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .about-stat-label {
+    font-size: var(--sz-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+  }
+
+  /* ESTILOS */
+  .estilos { background: var(--c-bg); }
+
+  .estilos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--c-border);
+    margin-top: var(--sp-xl);
+  }
+
+  .estilo-card {
+    background: var(--c-bg-2);
+    padding: var(--sp-lg) var(--sp-md);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.4s;
+  }
+
+  .estilo-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--c-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .estilo-card:hover { background: var(--c-bg-3); }
+  .estilo-card:hover::before { transform: scaleX(1); }
+
+  .estilo-num {
+    font-family: var(--f-title);
+    font-size: clamp(5rem, 8vw, 7rem);
+    color: rgba(255,255,255,0.03);
+    position: absolute;
+    top: -var(--sp-sm);
+    right: var(--sp-sm);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .estilo-icon {
+    font-family: var(--f-title);
+    font-size: var(--sz-xl);
+    color: var(--c-gold);
+    margin-bottom: var(--sp-sm);
+    transition: transform 0.4s var(--ease);
+  }
+
+  .estilo-card:hover .estilo-icon { transform: scale(1.1); }
+
+  .estilo-name {
+    font-family: var(--f-title);
+    font-size: var(--sz-lg);
+    letter-spacing: 0.05em;
+    margin-bottom: var(--sp-xs);
+  }
+
+  .estilo-desc {
+    font-size: var(--sz-sm);
+    color: var(--c-text-muted);
+    line-height: 1.7;
+  }
+
+  /* PORTFOLIO */
+  .portfolio { background: var(--c-bg-2); }
+
+  .portfolio-grid {
+    columns: 3;
+    column-gap: var(--sp-sm);
+    margin-top: var(--sp-xl);
+  }
+
+  .portfolio-item {
+    break-inside: avoid;
+    margin-bottom: var(--sp-sm);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .portfolio-placeholder {
+    width: 100%;
+    background: var(--c-bg-3);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.6s var(--ease);
+  }
+
+  .portfolio-item:hover .portfolio-placeholder { transform: scale(1.04); }
+
+  .portfolio-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 70%);
+  }
+
+  .portfolio-item:nth-child(1) .portfolio-placeholder { aspect-ratio: 3/4; background: #1E1A14; }
+  .portfolio-item:nth-child(2) .portfolio-placeholder { aspect-ratio: 4/5; background: #1A1C1E; }
+  .portfolio-item:nth-child(3) .portfolio-placeholder { aspect-ratio: 2/3; background: #1C1A1E; }
+  .portfolio-item:nth-child(4) .portfolio-placeholder { aspect-ratio: 3/4; background: #1E1C1A; }
+  .portfolio-item:nth-child(5) .portfolio-placeholder { aspect-ratio: 5/6; background: #1A1E1A; }
+  .portfolio-item:nth-child(6) .portfolio-placeholder { aspect-ratio: 4/5; background: #1E1A1C; }
+
+  .portfolio-hover-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10,10,10,0.7);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .portfolio-item:hover .portfolio-hover-label { opacity: 1; }
+
+  .portfolio-hover-label span {
+    font-size: var(--sz-xs);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--c-gold);
+    border: 1px solid var(--c-gold-dim);
+    padding: 0.5em 1.2em;
+  }
+
+  /* ARTISTAS */
+  .artistas { background: var(--c-bg); }
+
+  .artistas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-lg);
+    margin-top: var(--sp-xl);
+  }
+
+  .artista-card {
+    position: relative;
+  }
+
+  .artista-foto {
+    aspect-ratio: 3/4;
+    background: var(--c-bg-3);
+    margin-bottom: var(--sp-md);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .artista-foto::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .artista-card:nth-child(1) .artista-foto { background: #1C1814; }
+  .artista-card:nth-child(2) .artista-foto { background: #141618; }
+  .artista-card:nth-child(3) .artista-foto { background: #181416; }
+
+  .artista-foto-label {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    padding: var(--sp-md);
+    background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 100%);
+  }
+
+  .artista-name {
+    font-family: var(--f-title);
+    font-size: var(--sz-lg);
+    letter-spacing: 0.05em;
+    color: var(--c-text);
+  }
+
+  .artista-specialty {
+    font-size: var(--sz-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--c-gold);
+  }
+
+  .artista-bio {
+    font-size: var(--sz-sm);
+    color: var(--c-text-muted);
+    line-height: 1.7;
+    margin-bottom: var(--sp-sm);
+  }
+
+  .artista-redes {
+    display: flex;
+    gap: var(--sp-sm);
+  }
+
+  .artista-red {
+    font-size: var(--sz-xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .artista-red:hover { color: var(--c-gold); }
+
+  /* CONTACTO */
+  .contacto { background: var(--c-bg-2); }
+
+  .contacto-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-2xl);
+    align-items: start;
+  }
+
+  .contacto-info h2 { margin-bottom: var(--sp-md); }
+
+  .contacto-info p {
+    color: var(--c-text-muted);
+    margin-bottom: var(--sp-xl);
+    line-height: 1.8;
+  }
+
+  .contacto-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contacto-dato {
+    display: flex;
+    gap: var(--sp-md);
+    align-items: flex-start;
+    padding: var(--sp-md) 0;
+    border-top: 1px solid var(--c-border);
+  }
+
+  .contacto-dato:last-child { border-bottom: 1px solid var(--c-border); }
+
+  .contacto-dato-key {
+    font-size: var(--sz-xs);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--c-gold);
+    min-width: 80px;
+    padding-top: 2px;
+  }
+
+  .contacto-dato-val {
+    font-size: var(--sz-sm);
+    color: var(--c-text-muted);
+    line-height: 1.7;
+  }
+
+  .form-void {
+    background: var(--c-bg);
+    padding: var(--sp-xl);
+  }
+
+  .form-group {
+    margin-bottom: var(--sp-md);
+  }
+
+  .form-group label {
+    display: block;
+    font-size: var(--sz-xs);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    margin-bottom: 0.6em;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.85em 0;
+    font-family: var(--f-body);
+    font-size: var(--sz-sm);
+    font-weight: 300;
+    color: var(--c-text);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--c-border);
+    outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-bottom-color: var(--c-gold); }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #444; }
+
+  .form-group select option { background: var(--c-bg-2); }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-md);
+  }
+
+  .form-btn {
+    width: 100%;
+    padding: 1em 2em;
+    font-family: var(--f-body);
+    font-size: var(--sz-xs);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--c-bg);
+    background: var(--c-gold);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: var(--sp-md);
+  }
+
+  .form-btn:hover { background: #D4B055; }
+
+  /* FOOTER */
+  footer {
+    padding: var(--sp-xl) 0 var(--sp-lg);
+    background: var(--c-bg);
+    border-top: 1px solid var(--c-border);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: var(--sp-lg);
+    padding-bottom: var(--sp-xl);
+    border-bottom: 1px solid var(--c-border);
+    margin-bottom: var(--sp-lg);
+  }
+
+  .footer-logo {
+    font-family: var(--f-title);
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.1em;
+    color: var(--c-text);
+  }
+
+  .footer-logo span { color: var(--c-gold); }
+
+  .footer-tagline {
+    font-size: var(--sz-sm);
+    color: var(--c-text-muted);
+    margin-top: var(--sp-xs);
+    font-style: italic;
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: var(--sp-lg);
+  }
+
+  .footer-nav a {
+    font-size: var(--sz-xs);
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-nav a:hover { color: var(--c-gold); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-sm);
+  }
+
+  .footer-copy {
+    font-size: var(--sz-xs);
+    color: #333;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-city {
+    font-size: var(--sz-xs);
+    color: #333;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-burger { display: flex; }
+
+    .about-inner { grid-template-columns: 1fr; }
+    .about-image { aspect-ratio: 16/9; }
+
+    .estilos-grid { grid-template-columns: 1fr 1fr; }
+
+    .portfolio-grid { columns: 2; }
+
+    .artistas-grid { grid-template-columns: 1fr 1fr; }
+
+    .contacto-inner { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .estilos-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { columns: 1; }
+    .artistas-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr; }
+    .footer-nav { flex-direction: column; gap: var(--sp-sm); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; transition: none; }
+    .hero-tag, .hero-title, .hero-lema, .hero-cta, .hero-deco { animation: none; opacity: 1; }
+    .hero-bg-el-1, .hero-bg-el-2 { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="#inicio" class="nav-logo">VOID <span>INK</span></a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#estilos">Estilos</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#artistas">Artistas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Consultar</a>
+  <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<nav class="nav-mobile" id="navMobile">
+  <a href="#nosotros">Nosotros</a>
+  <a href="#estilos">Estilos</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#artistas">Artistas</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio" aria-label="Portada">
+  <div class="hero-bg-el hero-bg-el-1" aria-hidden="true"></div>
+  <div class="hero-bg-el hero-bg-el-2" aria-hidden="true"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Madrid · Est. 2017</span>
+    <h1 class="hero-title">VOID <span class="gold">INK</span></h1>
+    <p class="hero-lema">Donde la piel se convierte en lienzo.<br>Arte permanente para quienes no temen la oscuridad.</p>
+    <a href="#portfolio" class="hero-cta">Ver trabajos</a>
+  </div>
+  <div class="hero-deco" aria-hidden="true">INK</div>
+</section>
+
+<main>
+
+<!-- SOBRE NOSOTROS -->
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-inner">
+      <div class="reveal-left">
+        <p class="section-eyebrow">Sobre nosotros</p>
+        <h2 class="section-title">No somos<br>una tienda.<br>Somos un taller.</h2>
+        <p>VOID INK nació de una obsesión: hacer tatuajes que sobrevivan el paso del tiempo sin perder su fuerza. Sin modas. Sin atajos. Trabajamos por cita porque cada pieza merece tiempo y atención.</p>
+        <p>Nuestro estudio es pequeño a propósito. Cuatro artistas, cuatro lenguajes visuales distintos, una misma filosofía: el tatuaje es un compromiso, y nosotros nos tomamos los compromisos en serio.</p>
+      </div>
+      <div class="reveal-right">
+        <div class="about-image" role="img" aria-label="Interior del estudio VOID INK">
+          <div class="about-image-inner"></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-stats reveal">
+      <div class="about-stat">
+        <div class="about-stat-num">+3K</div>
+        <div class="about-stat-label">Piezas realizadas</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">8</div>
+        <div class="about-stat-label">Años de trayectoria</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">4</div>
+        <div class="about-stat-label">Artistas residentes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTILOS -->
+<section class="estilos" id="estilos">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">Especialidades</p>
+      <h2 class="section-title">Estilos</h2>
+    </div>
+    <div class="estilos-grid">
+      <article class="estilo-card reveal" style="transition-delay:0.08s">
+        <div class="estilo-num" aria-hidden="true">01</div>
+        <div class="estilo-icon">◈</div>
+        <h3 class="estilo-name">Blackwork</h3>
+        <p class="estilo-desc">Geometría pura, simetría ritual y oscuridad total. Tinta negra sin concesiones, con densidad y contraste extremos.</p>
+      </article>
+      <article class="estilo-card reveal" style="transition-delay:0.18s">
+        <div class="estilo-num" aria-hidden="true">02</div>
+        <div class="estilo-icon">◉</div>
+        <h3 class="estilo-name">Fine Line</h3>
+        <p class="estilo-desc">Agujas de 1RL. Líneas que apenas tocan la piel. Ilustraciones delicadas con una precisión que roza lo imposible.</p>
+      </article>
+      <article class="estilo-card reveal" style="transition-delay:0.28s">
+        <div class="estilo-num" aria-hidden="true">03</div>
+        <div class="estilo-icon">◆</div>
+        <h3 class="estilo-name">Neo-Tradicional</h3>
+        <p class="estilo-desc">Raíces en el clasicismo americano, mirada contemporánea. Colores sólidos, contornos firmes y composiciones con narrativa propia.</p>
+      </article>
+      <article class="estilo-card reveal" style="transition-delay:0.38s">
+        <div class="estilo-num" aria-hidden="true">04</div>
+        <div class="estilo-icon">◐</div>
+        <h3 class="estilo-name">Realismo</h3>
+        <p class="estilo-desc">Retratos, naturaleza y texturas que engañan al ojo. Trabajo fotorrealista que convierte la piel en papel de alta resolución.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">Nuestro trabajo</p>
+      <h2 class="section-title">Portfolio</h2>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal" style="transition-delay:0.05s">
+        <div class="portfolio-placeholder" role="img" aria-label="Tatuaje blackwork"></div>
+        <div class="portfolio-hover-label"><span>Blackwork</span></div>
+      </div>
+      <div class="portfolio-item reveal" style="transition-delay:0.12s">
+        <div class="portfolio-placeholder" role="img" aria-label="Tatuaje fine line"></div>
+        <div class="portfolio-hover-label"><span>Fine Line</span></div>
+      </div>
+      <div class="portfolio-item reveal" style="transition-delay:0.19s">
+        <div class="portfolio-placeholder" role="img" aria-label="Tatuaje realismo"></div>
+        <div class="portfolio-hover-label"><span>Realismo</span></div>
+      </div>
+      <div class="portfolio-item reveal" style="transition-delay:0.26s">
+        <div class="portfolio-placeholder" role="img" aria-label="Tatuaje neo-tradicional"></div>
+        <div class="portfolio-hover-label"><span>Neo-Tradicional</span></div>
+      </div>
+      <div class="portfolio-item reveal" style="transition-delay:0.33s">
+        <div class="portfolio-placeholder" role="img" aria-label="Tatuaje geométrico"></div>
+        <div class="portfolio-hover-label"><span>Geométrico</span></div>
+      </div>
+      <div class="portfolio-item reveal" style="transition-delay:0.40s">
+        <div class="portfolio-placeholder" role="img" aria-label="Cover-up"></div>
+        <div class="portfolio-hover-label"><span>Cover-up</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTISTAS -->
+<section class="artistas" id="artistas">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">El equipo</p>
+      <h2 class="section-title">Artistas</h2>
+    </div>
+    <div class="artistas-grid">
+      <article class="artista-card reveal" style="transition-delay:0.1s">
+        <div class="artista-foto" role="img" aria-label="Foto de Noa Vega">
+          <div class="artista-foto-label">
+            <div class="artista-name">Noa Vega</div>
+            <div class="artista-specialty">Blackwork · Geométrico</div>
+          </div>
+        </div>
+        <p class="artista-bio">Formada en Bellas Artes en Barcelona. Sus composiciones combinan geometría sagrada con naturaleza oscura. Fundadora de VOID INK.</p>
+        <div class="artista-redes">
+          <a href="#" class="artista-red">@noavega.ink</a>
+        </div>
+      </article>
+      <article class="artista-card reveal" style="transition-delay:0.22s">
+        <div class="artista-foto" role="img" aria-label="Foto de Marco Seel">
+          <div class="artista-foto-label">
+            <div class="artista-name">Marco Seel</div>
+            <div class="artista-specialty">Fine Line · Botánico</div>
+          </div>
+        </div>
+        <p class="artista-bio">Especialista en trazos microscópicos. Sus piezas botánicas y astronómicas tienen lista de espera de cuatro meses. Detallista extremo.</p>
+        <div class="artista-redes">
+          <a href="#" class="artista-red">@marco.seel</a>
+        </div>
+      </article>
+      <article class="artista-card reveal" style="transition-delay:0.34s">
+        <div class="artista-foto" role="img" aria-label="Foto de Yara Osei">
+          <div class="artista-foto-label">
+            <div class="artista-name">Yara Osei</div>
+            <div class="artista-specialty">Realismo · Retrato</div>
+          </div>
+        </div>
+        <p class="artista-bio">Autodidacta. Lleva diez años haciendo retratos fotorrealistas que paralizan al espectador. Sus trabajos son a menudo confundidos con fotografías.</p>
+        <div class="artista-redes">
+          <a href="#" class="artista-red">@yara.tattoo</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="container">
+    <div class="contacto-inner">
+      <div class="reveal-left">
+        <p class="section-eyebrow">Reserva tu sesión</p>
+        <h2 class="section-title">Contacto</h2>
+        <p>Trabajamos exclusivamente bajo cita previa. Cuéntanos tu idea, el tamaño aproximado y la zona del cuerpo. Respondemos en 48 horas.</p>
+        <div class="contacto-datos">
+          <div class="contacto-dato">
+            <span class="contacto-dato-key">Estudio</span>
+            <span class="contacto-dato-val">Calle de Fuencarral, 88<br>28004 Madrid</span>
+          </div>
+          <div class="contacto-dato">
+            <span class="contacto-dato-key">Horario</span>
+            <span class="contacto-dato-val">Lun — Vie: 11:00 – 20:00<br>Sáb: 11:00 – 18:00</span>
+          </div>
+          <div class="contacto-dato">
+            <span class="contacto-dato-key">Email</span>
+            <span class="contacto-dato-val">hola@voidink.es</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <form class="form-void" id="contactoForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="artista">Artista preferido</label>
+            <select id="artista" name="artista">
+              <option value="" disabled selected>Sin preferencia</option>
+              <option>Noa Vega</option>
+              <option>Marco Seel</option>
+              <option>Yara Osei</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="idea">Cuéntanos tu idea</label>
+            <textarea id="idea" name="idea" rows="4" placeholder="Descripción, tamaño aproximado, zona del cuerpo..."></textarea>
+          </div>
+          <button type="submit" class="form-btn">Enviar consulta</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">VOID <span>INK</span></div>
+        <div class="footer-tagline">"El silencio también tiene forma."</div>
+      </div>
+      <nav class="footer-nav" aria-label="Navegación footer">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#estilos">Estilos</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#artistas">Artistas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 VOID INK. Madrid.</span>
+      <span class="footer-city">Fuencarral 88 · 28004</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  const burger = document.getElementById('navBurger');
+  const mobileNav = document.getElementById('navMobile');
+
+  window.addEventListener('scroll', () => {
+    nav?.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  burger?.addEventListener('click', () => {
+    const open = mobileNav?.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  });
+
+  mobileNav?.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      burger?.classList.remove('open');
+      burger?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReduced) {
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) { target.classList.add('visible'); obs.unobserve(target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => obs.observe(el));
+  } else {
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => el.classList.add('visible'));
+  }
+
+  document.getElementById('contactoForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-btn');
+    if (!btn) return;
+    btn.textContent = 'Consulta enviada ✓';
+    btn.style.background = '#4A6741';
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = 'Enviar consulta'; btn.style.background = ''; btn.disabled = false; e.target.reset(); }, 3500);
+  });
+</script>
+</body>
+</html>
